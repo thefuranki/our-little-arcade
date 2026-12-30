@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Our Little Arcade ❤️</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Welcome Section -->
+    <section class="welcome">
+
+        <h1>♟️ Our Little Arcade</h1>
+
+        <h2>A Little Place Made Just for Us ❤️</h2>
+
+        <p>I created this little corner for us,</p>
+
+        <p>So we can play, laugh, compete and make memories together.</p>
+
+        <p>No matter who wins, spending time with you is my favourite part.</p>
+
+        <button class="play-button"
+            onclick="document.getElementById('chess').scrollIntoView({behavior: 'smooth'})">
+
+            Let's Play, My Favourite Person ❤️
+
+        </button>
+
+    </section>
+
+   <!-- Chess Section -->
+<section id="chess">
+
+    <!-- Choose Chess Colours -->
+<div id="color-selection">
+
+    <h2>Who Plays Which Side? ❤️</h2>
+    <p>Choose your colours before the game begins.</p>
+
+    <div class="color-options">
+
+        <button id="choose-white">
+            ♔ Play as White
+        </button>
+
+        <button id="choose-black">
+            ♚ Play as Black
+        </button>
+
+    </div>
+
+</div>
+
+    <h2>♟️ Our Chess Corner</h2>
+
+    <p>Two players. One board. Countless memories.</p>
+
+    <!-- Black Player -->
+    <div class="player-card black-player" id="black-player-card">
+        <div class="player-avatar">🖤</div>
+        <div class="player-details">
+            <h3>Ice Prince</h3>
+            <p>Playing with Black ♟</p>
+        </div>
+    </div>
+
+    <!-- Chessboard -->
+    <div id="chessboard"></div>
+
+    <!-- White Player -->
+    <div class="player-card white-player" id="white-player-card">
+        <div class="player-avatar">👑</div>
+        <div class="player-details">
+            <h3>Snow Queen</h3>
+            <p>Playing with White ♙</p>
+        </div>
+    </div>
+
+    <p>Made with love ❤️</p>
+
+</section>
+
+    <!-- Chess Rules Library -->
+    <script type="importmap">
+{
+    "imports": {
+        "chess.js": "./node_modules/chess.js/dist/esm/chess.js"
+    }
+}
+</script>
+
+<script type="module" src="script.js"></script>
+
+</body>
+
+</html>

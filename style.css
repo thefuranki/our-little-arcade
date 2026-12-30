@@ -1,0 +1,1088 @@
+/* =================================
+   OUR LITTLE ARCADE - WINTER THEME
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background:
+        radial-gradient(ellipse at 15% 20%, rgba(255,255,255,0.95), transparent 35%),
+        radial-gradient(ellipse at 85% 75%, rgba(180,205,255,0.45), transparent 40%),
+        linear-gradient(135deg, #d9f2ff, #e4e3ff, #f4efff, #dceeff);
+    background-size: 200% 200%;
+    animation: winterGlow 15s ease infinite;
+    color: #354765;
+    min-height: 100vh;
+    text-align: center;
+    overflow-x: hidden;
+    position: relative;
+}
+
+@keyframes winterGlow {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Magical falling snowfall */
+
+body::before,
+
+body::after {
+    content: "";
+    position: fixed;
+    top: -100%;
+    left: 0;
+    width: 100%;
+    height: 200%;
+    pointer-events: none;
+    z-index: 10;
+    background-repeat: repeat;
+}
+
+/* Larger snowflakes */
+body::before {
+    opacity: 0.65;
+    background-image:
+        radial-gradient(4px 4px at 40px 60px, white 50%, transparent 100%),
+        radial-gradient(5px 5px at 150px 180px, white 50%, transparent 100%),
+        radial-gradient(3px 3px at 300px 100px, white 50%, transparent 100%),
+        radial-gradient(5px 5px at 450px 250px, white 50%, transparent 100%),
+        radial-gradient(4px 4px at 600px 150px, white 50%, transparent 100%);
+
+    background-size: 650px 350px;
+    animation: snowfall 18s linear infinite;
+}
+
+/* Smaller snowflakes */
+body::after {
+    opacity: 0.4;
+    background-image:
+        radial-gradient(3px 3px at 80px 120px, white 50%, transparent 100%),
+        radial-gradient(3px 3px at 220px 40px, white 50%, transparent 100%),
+        radial-gradient(4px 4px at 380px 200px, white 50%, transparent 100%),
+        radial-gradient(3px 3px at 520px 80px, white 50%, transparent 100%);
+
+    background-size: 550px 300px;
+    animation: snowfall 28s linear infinite;
+}
+
+@keyframes snowfall {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(50%);
+    }
+}
+
+/* Magical Frozen Welcome Screen */
+
+.welcome {
+    min-height: 75vh;
+    width: min(92%, 1100px);
+    margin: 45px auto;
+    padding: 65px 30px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    position: relative;
+    z-index: 1;
+
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.75),
+        rgba(222, 239, 255, 0.55),
+        rgba(235, 225, 255, 0.65)
+    );
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    border-radius: 35px;
+
+    box-shadow:
+        0 15px 50px rgba(100, 150, 210, 0.15),
+        inset 0 0 35px rgba(255, 255, 255, 0.65);
+}
+
+/* Magical ice glow */
+
+.welcome h1 {
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    color: #5279ad;
+
+    text-shadow:
+        0 0 10px rgba(255, 255, 255, 0.9),
+        0 0 25px rgba(150, 195, 245, 0.5);
+
+    margin-bottom: 22px;
+}
+
+.welcome h2 {
+    color: #7889bd;
+    text-shadow: 0 2px 12px rgba(160, 180, 230, 0.3);
+}
+
+/* Welcome text */
+
+.welcome p {
+    color: #536783;
+    max-width: 650px;
+    margin-bottom: 14px;
+}
+
+/* Enchanted Frozen Entrance Button */
+
+.welcome .play-button {
+    margin-top: 30px;
+    padding: 17px 38px;
+
+    background: linear-gradient(
+        135deg,
+        #83c8f2,
+        #a5a4ec,
+        #c5a6ed
+    );
+
+    border: 2px solid rgba(255, 255, 255, 0.95);
+    border-radius: 35px;
+
+    color: white;
+    font-size: 1rem;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    box-shadow:
+        0 8px 25px rgba(115, 160, 220, 0.3),
+        0 0 15px rgba(255, 255, 255, 0.6),
+        inset 0 1px 5px rgba(255, 255, 255, 0.5);
+}
+
+.welcome .play-button:hover {
+    transform: translateY(-4px) scale(1.03);
+
+    box-shadow:
+        0 12px 35px rgba(115, 160, 220, 0.5),
+        0 0 20px rgba(255, 255, 255, 0.9),
+        0 0 35px rgba(160, 190, 255, 0.7);
+
+    filter: brightness(1.1);
+}
+
+/* Magical Frozen Restart button */
+
+#restart-button {
+    padding: 13px 30px;
+
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    border-radius: 35px;
+
+    background: linear-gradient(
+        135deg,
+        #83c8f2,
+        #a5a4ec,
+        #c5a6ed
+    );
+
+    color: white;
+    font-size: 1rem;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    box-shadow:
+        0 6px 20px rgba(115, 160, 220, 0.3),
+        0 0 15px rgba(255, 255, 255, 0.6);
+}
+
+/* Enchanted Restart Button Hover */
+
+#restart-button:hover {
+    transform: translateY(-4px) scale(1.04);
+
+    box-shadow:
+        0 10px 30px rgba(115, 160, 220, 0.5),
+        0 0 15px rgba(255, 255, 255, 1),
+        0 0 30px rgba(130, 195, 255, 0.9),
+        0 0 45px rgba(190, 160, 245, 0.6);
+
+    filter: brightness(1.12);
+}
+
+/* =================================
+   ICE PALACE CHESS HALL
+================================= */
+
+#chess {
+    width: min(92%, 1100px);
+    margin: 50px auto;
+    padding: 55px 25px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.82),
+        rgba(218, 237, 255, 0.72),
+        rgba(231, 225, 255, 0.78)
+    );
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    border-radius: 35px;
+
+    box-shadow:
+        0 15px 45px rgba(100, 145, 210, 0.18),
+        inset 0 0 30px rgba(255, 255, 255, 0.7);
+}
+
+/* Magical ice crystals around chess heading */
+
+#chess h2::before,
+#chess h2::after {
+    content: "❄";
+    display: inline-block;
+    color: #8fc9f5;
+    font-size: 1.5rem;
+    margin: 0 18px;
+
+    text-shadow:
+        0 0 8px white,
+        0 0 18px #8fc9f5;
+
+    animation: crystalGlow 3s ease-in-out infinite;
+}
+
+@keyframes crystalGlow {
+    0%, 100% {
+        opacity: 0.65;
+        transform: rotate(0deg) scale(1);
+    }
+
+    50% {
+        opacity: 1;
+        transform: rotate(20deg) scale(1.2);
+    }
+}
+
+#chess p {
+    color: #7184aa;
+}
+
+
+/* Frozen Snow and Ice Chess Squares */
+
+.light-square {
+    background: linear-gradient(
+        135deg,
+        #ffffff,
+        #eaf6ff,
+        #dceeff
+    );
+}
+
+.dark-square {
+    background: linear-gradient(
+        135deg,
+        #c9e5ff,
+        #a9cef2,
+        #91b9e5
+    );
+}
+
+.square:hover {
+    filter: brightness(1.12);
+}
+
+/* Enchanted Frozen Chessboard */
+
+#chessboard {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-template-rows: repeat(8, minmax(0, 1fr));
+
+    width: min(90vw, 480px);
+    aspect-ratio: 1 / 1;
+
+    margin: 30px auto;
+
+    border: 9px solid rgba(255, 255, 255, 0.98);
+    border-radius: 18px;
+
+    box-shadow:
+        0 0 0 3px #a5c9ed,
+        0 0 12px rgba(255, 255, 255, 1),
+        0 0 30px rgba(130, 190, 255, 0.85),
+        0 0 55px rgba(170, 150, 255, 0.5),
+        0 18px 40px rgba(70, 110, 170, 0.28),
+        inset 0 0 15px rgba(255, 255, 255, 0.5);
+
+    overflow: hidden;
+}
+
+/* Frosted chess squares */
+
+.square {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    aspect-ratio: 1 / 1;
+
+    user-select: none;
+    position: relative;
+    cursor: pointer;
+
+    transition: filter 0.2s ease;
+    min-width: 0;
+    min-height: 0;
+}
+
+/* Chess piece sizing and glow */
+
+.chess-piece {
+    width: 92%;
+    height: 92%;
+    object-fit: contain;
+    pointer-events: none;
+
+    filter:
+        drop-shadow(0 2px 2px rgba(60, 90, 130, 0.25))
+        drop-shadow(0 0 3px rgba(255, 255, 255, 0.45));
+
+    transition: filter 0.25s ease, transform 0.25s ease;
+}
+
+.light-square {
+    background: linear-gradient(135deg, #f5fbff, #e5f3ff);
+}
+
+.dark-square {
+    background: linear-gradient(135deg, #b8d6f2, #a2c4e8);
+}
+
+/* Magical Ice Hover */
+
+.square:hover {
+    filter: brightness(1.12);
+    box-shadow:
+        inset 0 0 12px rgba(255, 255, 255, 0.85),
+        inset 0 0 20px rgba(140, 200, 255, 0.45);
+}
+
+/* Enchanted chess piece hover effect */
+
+.square:hover .chess-piece {
+    filter:
+        drop-shadow(0 0 5px white)
+        drop-shadow(0 0 10px #8fc9f5)
+        drop-shadow(0 0 15px #b9a5f5);
+
+    transform: scale(1.08);
+    transition: all 0.25s ease;
+}
+
+/* Footer text */
+
+#chess > p:last-child {
+    margin-top: 25px;
+    color: #6d83aa;
+    font-size: 1.15rem;
+}
+/* Enchanted Selected Piece */
+
+.selected-square {
+    background: linear-gradient(
+        135deg,
+        #e8dcff,
+        #c9e8ff
+    ) !important;
+
+    box-shadow:
+        inset 0 0 0 3px rgba(255, 255, 255, 0.95),
+        inset 0 0 15px rgba(160, 190, 255, 0.7),
+        0 0 12px rgba(190, 170, 255, 0.65);
+}
+
+/* Magical Ice Legal Moves */
+
+.possible-move {
+    position: relative;
+}
+
+.possible-move::after {
+    content: "";
+    position: absolute;
+    width: 25%;
+    height: 25%;
+    border-radius: 50%;
+
+    background: rgba(100, 190, 240, 0.75);
+
+    box-shadow:
+        0 0 6px rgba(255, 255, 255, 0.95),
+        0 0 12px rgba(100, 190, 255, 0.9),
+        0 0 20px rgba(170, 160, 255, 0.65);
+
+    pointer-events: none;
+}
+
+/* Enchanted Capture Opportunities */
+
+.capture-move::after {
+    content: "";
+    position: absolute;
+    width: 85%;
+    height: 85%;
+
+    border: 4px solid rgba(180, 145, 245, 0.9);
+    border-radius: 50%;
+
+    background: rgba(190, 165, 255, 0.12);
+
+    box-shadow:
+        0 0 6px rgba(255, 255, 255, 0.9),
+        0 0 12px rgba(180, 145, 245, 0.8),
+        inset 0 0 10px rgba(190, 165, 255, 0.35);
+
+    pointer-events: none;
+}
+
+/* Magical game information panel */
+
+#game-info {
+    width: min(90%, 420px);
+    margin: 30px auto;
+    padding: 22px 20px;
+
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.75),
+        rgba(220, 238, 255, 0.65),
+        rgba(235, 225, 255, 0.7)
+    );
+
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 25px;
+
+    backdrop-filter: blur(15px);
+
+    box-shadow:
+        0 8px 25px rgba(110, 150, 210, 0.15),
+        inset 0 0 20px rgba(255, 255, 255, 0.7);
+}
+
+/* Magical turn indicator */
+
+#turn-display {
+    color: #5279ad;
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 12px;
+
+    text-shadow:
+        0 0 8px rgba(255, 255, 255, 0.9),
+        0 0 18px rgba(130, 190, 255, 0.6);
+
+    transition: all 0.3s ease;
+}
+
+/* Magical game status message */
+
+#game-message {
+    color: #7889bd;
+    font-size: 1.05rem;
+    font-weight: 500;
+    margin-bottom: 18px;
+
+    text-shadow:
+        0 0 8px rgba(255, 255, 255, 0.9),
+        0 0 12px rgba(170, 190, 245, 0.4);
+
+    transition: all 0.3s ease;
+}
+
+/* Footer and other text */
+
+footer {
+    color: #7185ad;
+}
+
+/* =================================
+   FROZEN PLAYER CARDS
+================================= */
+
+.player-card {
+    width: min(90%, 350px);
+    margin: 25px auto;
+    padding: 16px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    border-radius: 22px;
+    backdrop-filter: blur(15px);
+
+    box-shadow:
+        0 8px 25px rgba(110, 150, 210, 0.15),
+        inset 0 0 20px rgba(255, 255, 255, 0.6);
+
+    transition: all 0.3s ease;
+}
+
+.player-avatar {
+    font-size: 2.5rem;
+}
+
+.player-details {
+    text-align: left;
+}
+
+.player-details h3 {
+    color: #5279ad;
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+}
+
+.player-details p {
+    color: #7889bd;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.white-player {
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.85),
+        rgba(205, 235, 255, 0.7)
+    );
+}
+
+.black-player {
+    background: linear-gradient(
+        135deg,
+        rgba(205, 215, 245, 0.85),
+        rgba(185, 175, 225, 0.7)
+    );
+}
+
+/* =================================
+   CHESS COLOUR SELECTION
+================================= */
+
+#color-selection {
+    width: min(90%, 550px);
+    margin: 30px auto;
+    padding: 25px 20px;
+
+    text-align: center;
+
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.85),
+        rgba(205, 230, 255, 0.75),
+        rgba(225, 215, 255, 0.7)
+    );
+
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    border-radius: 25px;
+
+    backdrop-filter: blur(15px);
+
+    box-shadow:
+        0 8px 30px rgba(110, 150, 210, 0.2),
+        0 0 25px rgba(180, 210, 255, 0.3);
+}
+
+#color-selection h2 {
+    color: #5279ad;
+    margin-bottom: 12px;
+    font-size: 1.5rem;
+}
+
+#color-selection p {
+    color: #7889bd;
+    margin-bottom: 22px;
+}
+
+.color-options {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.color-options button {
+    padding: 13px 22px;
+    border: 2px solid white;
+    border-radius: 15px;
+
+    background: linear-gradient(
+        135deg,
+        #ffffff,
+        #d8edff
+    );
+
+    color: #5279ad;
+    font-size: 1rem;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow: 0 5px 15px rgba(110, 150, 210, 0.2);
+
+    transition: all 0.3s ease;
+}
+
+/* Enchanted Frozen Button Hover */
+
+.color-options button:hover {
+    transform: translateY(-4px);
+    filter: brightness(1.1);
+    box-shadow:
+        0 0 12px rgba(255, 255, 255, 0.9),
+        0 0 25px rgba(140, 195, 255, 0.7),
+        0 8px 20px rgba(110, 150, 210, 0.35);
+}
+
+/* =================================
+   ACTIVE PLAYER GLOW
+================================= */
+
+/* Gentle Frozen Glow on Player Cards */
+
+.player-card:not(.active-player):hover {
+    transform: translateY(-4px);
+    box-shadow:
+        0 0 12px rgba(255, 255, 255, 0.8),
+        0 0 22px rgba(140, 195, 255, 0.55);
+    transition: all 0.3s ease;
+}
+
+.player-card.active-player {
+    border: 2px solid #ffffff;
+
+    box-shadow:
+        0 0 12px rgba(255, 255, 255, 0.95),
+        0 0 25px rgba(120, 195, 255, 0.9),
+        0 0 45px rgba(160, 180, 255, 0.75),
+        0 0 65px rgba(190, 160, 255, 0.4),
+        inset 0 0 20px rgba(255, 255, 255, 0.75);
+
+    transform: scale(1.05);
+    animation: playerGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes playerGlow {
+    from {
+        filter: brightness(1);
+        box-shadow:
+            0 0 12px rgba(255, 255, 255, 0.8),
+            0 0 25px rgba(120, 195, 255, 0.7),
+            inset 0 0 15px rgba(255, 255, 255, 0.5);
+    }
+
+    to {
+        filter: brightness(1.15);
+        box-shadow:
+            0 0 18px rgba(255, 255, 255, 1),
+            0 0 35px rgba(120, 195, 255, 1),
+            0 0 55px rgba(190, 160, 255, 0.7),
+            inset 0 0 25px rgba(255, 255, 255, 0.8);
+    }
+}
+
+/* =================================
+   MAGICAL GAME START
+================================= */
+
+@keyframes chessReveal {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(0.94);
+        filter: blur(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes magicalText {
+    0% {
+        opacity: 0;
+        transform: scale(0.7);
+    }
+
+    60% {
+        opacity: 1;
+        transform: scale(1.08);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.chess-reveal {
+    animation: chessReveal 1s ease forwards;
+}
+
+.game-start-message {
+    text-align: center;
+    color: #5279ad;
+    font-size: 1.4rem;
+    font-weight: bold;
+    margin: 25px auto;
+    text-shadow:
+        0 0 8px white,
+        0 0 18px #8fc9f5;
+    animation: magicalText 0.8s ease forwards;
+}
+
+/* =================================
+   FROZEN COUNTDOWN
+================================= */
+
+.countdown-number {
+    text-align: center;
+    font-size: 5rem;
+    font-weight: bold;
+    color: #ffffff;
+
+    text-shadow:
+        0 0 10px #8fc9f5,
+        0 0 25px #8fc9f5,
+        0 0 45px #b9a5f5;
+
+    animation: countdownPop 0.8s ease;
+}
+
+@keyframes countdownPop {
+    0% {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.25);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.countdown-finish {
+    font-size: 2rem;
+    color: #5279ad;
+    text-align: center;
+    font-weight: bold;
+    text-shadow: 0 0 15px white;
+    animation: magicalText 0.8s ease;
+}
+
+/* =================================
+   CHESS GAME STATUS
+================================= */
+
+/* Enchanted Frozen Game Information Panel */
+
+#game-info {
+    width: min(90%, 450px);
+    margin: 25px auto;
+    padding: 24px 20px;
+
+    text-align: center;
+
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.9),
+        rgba(210, 235, 255, 0.8),
+        rgba(230, 220, 255, 0.75)
+    );
+
+    border: 2px solid rgba(255, 255, 255, 0.95);
+    border-radius: 25px;
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    box-shadow:
+        0 10px 30px rgba(110, 150, 210, 0.2),
+        0 0 20px rgba(160, 200, 255, 0.35),
+        inset 0 0 25px rgba(255, 255, 255, 0.8);
+
+    transition: all 0.3s ease;
+}
+
+/* Enchanted Frozen Turn Display */
+
+#turn-display {
+    color: #5279ad;
+    font-size: 1.6rem;
+    font-weight: bold;
+    margin-bottom: 12px;
+
+    text-shadow:
+        0 0 8px rgba(255, 255, 255, 1),
+        0 0 18px rgba(130, 190, 255, 0.8),
+        0 0 30px rgba(190, 160, 245, 0.5);
+
+    transition: all 0.3s ease;
+}
+
+/* Enchanted Frozen Game Messages */
+
+#game-message {
+    color: #7184aa;
+    font-size: 1.05rem;
+    font-weight: 500;
+    margin: 0;
+    line-height: 1.6;
+
+    text-shadow:
+        0 0 8px rgba(255, 255, 255, 0.95),
+        0 0 15px rgba(170, 190, 245, 0.55);
+
+    transition: all 0.3s ease;
+}
+
+/* =================================
+   CHANGE COLOURS BUTTON
+================================= */
+
+#change-color-button {
+    display: inline-block;
+    margin: 12px 6px 0;
+    padding: 12px 20px;
+
+    border: 2px solid white;
+    border-radius: 15px;
+
+    background: linear-gradient(
+        135deg,
+        #e8e4ff,
+        #cce8ff
+    );
+
+    color: #5279ad;
+    font-size: 0.95rem;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 5px 15px rgba(110, 150, 210, 0.2);
+
+    transition: all 0.3s ease;
+}
+
+#change-color-button:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 8px 20px rgba(110, 150, 210, 0.4);
+}
+
+/* Mobile layout */
+
+/* =================================
+   FROZEN PLAYER CARDS
+================================= */
+
+.player-card {
+    width: min(90%, 350px);
+    margin: 25px auto;
+    padding: 16px 22px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    border-radius: 22px;
+
+    backdrop-filter: blur(15px);
+
+    box-shadow:
+        0 8px 25px rgba(110, 150, 210, 0.15),
+        inset 0 0 20px rgba(255, 255, 255, 0.6);
+
+    transition: all 0.3s ease;
+}
+
+.player-avatar {
+    font-size: 2.5rem;
+}
+
+.player-details {
+    text-align: left;
+}
+
+.player-details h3 {
+    color: #5279ad;
+    font-size: 1.2rem;
+    margin-bottom: 5px;
+}
+
+.player-details p {
+    color: #7889bd;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+/* Snow Queen card */
+
+.white-player {
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.85),
+        rgba(205, 235, 255, 0.7)
+    );
+}
+
+/* Ice Prince card */
+
+.black-player {
+    background: linear-gradient(
+        135deg,
+        rgba(205, 215, 245, 0.85),
+        rgba(185, 175, 225, 0.7)
+    );
+}
+
+@media (max-width: 600px) {
+
+   .welcome h1 {
+    font-size: 2rem;
+    line-height: 1.25;
+    margin-bottom: 18px;
+}
+
+    h2 {
+        font-size: 1.4rem;
+    }
+
+    #chess {
+        margin: 15px;
+        padding: 40px 10px;
+    }
+
+    #chessboard {
+        border-width: 5px;
+    }
+
+    p {
+        font-size: 1rem;
+    }
+}
+
+/* Frozen Move History */
+#move-history {
+    margin-top: 20px;
+    padding: 16px;
+    text-align: left;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.85),
+        rgba(215, 235, 255, 0.8),
+        rgba(230, 220, 255, 0.75)
+    );
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    border-radius: 18px;
+    box-shadow:
+        inset 0 0 15px rgba(255, 255, 255, 0.7),
+        0 0 15px rgba(140, 185, 235, 0.25);
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+#move-history h4 {
+    text-align: center;
+    color: #5279ad;
+    margin-bottom: 12px;
+    font-size: 1.05rem;
+}
+
+#move-history-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+#move-history-list li {
+    padding: 9px 10px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.7);
+    color: #58749c;
+    font-weight: 600;
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+}
+
+/* Frozen Victory Celebration */
+#victory-message {
+    margin: 18px auto 5px;
+    padding: 18px 12px;
+    text-align: center;
+    color: #ffffff;
+    font-size: 1.2rem;
+    font-weight: bold;
+    line-height: 1.5;
+    background: linear-gradient(
+        135deg,
+        #83c8f2,
+        #a5a4ec,
+        #c5a6ed
+    );
+    border: 2px solid rgba(255, 255, 255, 0.95);
+    border-radius: 18px;
+    box-shadow:
+        0 0 15px rgba(255, 255, 255, 0.9),
+        0 0 30px rgba(130, 195, 255, 0.7),
+        0 0 45px rgba(190, 160, 245, 0.45);
+    animation: victoryGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes victoryGlow {
+    from {
+        transform: scale(1);
+        filter: brightness(1);
+    }
+
+    to {
+        transform: scale(1.03);
+        filter: brightness(1.12);
+    }
+}
